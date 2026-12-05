@@ -13,7 +13,9 @@ jobs:
     uses: ./.github/workflows/security.yml
 
   build-and-push:
-    needs: test
+    needs: 
+      - test
+      - security
     runs-on: ubuntu-24.04
 
     steps:
