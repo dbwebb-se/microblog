@@ -103,7 +103,6 @@
        src: ssshd_config.j2
        dest: /etc/ssh/sshd_config
        validate: '/usr/sbin/sshd -T -f %s'
-   notify: restart ssh
 
 -   name: Restart SSH so AllowUsers is used
     # Not a handler: handlers run at the end of the play, when the connection user azureuser is already removed.
