@@ -232,3 +232,8 @@ trivy:
 .PHONY: trivy-fs
 trivy-fs:
 	docker run --rm -v "$(CURDIR)":/repo -w /repo aquasec/trivy:0.75.0 fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --no-progress --skip-dirs .venv,venv,kubernetes .
+
+# target: dockle                        - Run Dockle security scan on docker image
+.PHONY: dockle
+dockle: 
+	docker run --rm -v /var/run/docker.sock:/var/run/docker.sock goodwithtech/dockle:v0.4.15 --exit-code 1 microblog-prod:latest

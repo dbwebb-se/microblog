@@ -2,6 +2,9 @@
 # We are starting the container as root but using user dev
 # Adding user would break the Docker Access
 
+# Dockle Ignore DKL-DI-0004
+# Reported in the upstream python image.
+
 # syntax=docker/dockerfile:1.4
 
 FROM python:3.12-alpine3.21
