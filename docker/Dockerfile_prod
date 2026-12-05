@@ -1,6 +1,14 @@
+# Trivy Ignore AVD-DS-0002
+# We are starting the container as root but using user dev
+# Adding user would break the Docker Access
+
+# Dockle Ignore DKL-DI-0004
+# Reported in the upstream python image.
+
 # syntax=docker/dockerfile:1.4
 
-FROM python:3.8-alpine
+FROM python:3.12-alpine3.21
+RUN apk --no-cache upgrade
 ARG APP_VERSION=unknown
 ENV APP_VERSION=${APP_VERSION}
 RUN adduser -D -u 1000 microblog

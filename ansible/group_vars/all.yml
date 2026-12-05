@@ -15,8 +15,6 @@ vm_size: Standard_B2ts_v2
 vmtags:
     StudentId: sibo18 # Change me
 
-app_version: "11.0.1"
-
 pub_ssh_key_location: '/home/dev/.ssh/id_rsa.pub' # Change me, your local ssh key!
 
 
