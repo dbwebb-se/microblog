@@ -73,7 +73,7 @@ help:
 
 
 
-# target: add-ssh                         - Add ssh key to agent
+# target: add-ssh                      - Add ssh key to agent
 .PHONY: add-ssh
 add-ssh:
 	eval `ssh-agent -s`
@@ -210,13 +210,25 @@ install-test:
 
 
 
-# target: install-deploy                 - Install all Python packages specified in requirements/{deploy.txt} and ansible galaxy collections in ansible/requirements.yml
+# target: install-deploy               - Install all Python packages specified in requirements/{deploy.txt} and ansible galaxy collections in ansible/requirements.yml
 .PHONY: install-deploy
 install-deploy:
 	${pip} install -r requirements/deploy.txt
 	cd ansible && ansible-galaxy install -r requirements.yml --force
 	${pip} install -r ~/.ansible/collections/ansible_collections/azure/azcollection/requirements.txt
 
+# taget: bandit						   - Run Bandit security scan
 .PHONY: bandit
 bandit:
 	bandit -r app
+
+# target: trivy-image                  - Run Trivy security scan on docker image
+.PHONY:	trivy
+trivy:
+	docker compose build prod
+	docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.75.0 image --scanners vuln,secret,misconfig --no-progress --severity HIGH,CRITICAL --exit-code 1 microblog-prod:latest
+
+# target: trivy-fs                     - Run Trivy security scan on filesystem
+.PHONY: trivy-fs
+trivy-fs:
+	docker run --rm -v "$(CURDIR)":/repo -w /repo aquasec/trivy:0.75.0 fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --exit-code 1 --no-progress --skip-dirs .venv,venv,kubernetes .
