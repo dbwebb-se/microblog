@@ -236,4 +236,4 @@ trivy-fs:
 # target: dockle                        - Run Dockle security scan on docker image
 .PHONY: dockle
 dockle: 
-	docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$(CURDIR)":/workspace -w /workspace \goodwithtech/dockle:v0.4.15 --exit-code 1 microblog-prod:latest
+	docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$(CURDIR)":/workspace -w /workspace \goodwithtech/dockle:v0.4.15 --exit-code 1 microblog-prod:33.0.0
