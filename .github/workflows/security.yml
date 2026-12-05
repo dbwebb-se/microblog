@@ -15,7 +15,9 @@ jobs:
         run: pip install -r requirements/test.txt
 
       - name: Build production image
-        run: docker compose build prod
+        run: |
+          docker compose build prod
+          docker tag microblog-prod:latest microblog-prod:33.0.0
 
       - name: Run Bandit
         run: make bandit
