@@ -39,3 +39,7 @@
     env:
       SECRET_KEY: my-secret-key
       DATABASE_URL: "mysql+pymysql://microblog:microblogpassword@{{ domain_name }}/microblog"
+
+- name: Verify app version
+  uri:
+    url: "http://localhost:8000/version"
